@@ -162,6 +162,8 @@ For a deployed frontend and backend, configure these variables in their hosting 
 
 `CLIENT_URL` can contain multiple comma-separated frontend origins. After changing either variable, redeploy the corresponding app. Do not use `localhost` as the API URL for a deployed frontend; it refers to the visitor's own computer.
 
+For Vercel, set the project root directory to `client`. The `client/vercel.json` rewrite lets React Router paths such as `/login` load directly.
+
 ## API Routes
 
 | Method | Endpoint | Description |
