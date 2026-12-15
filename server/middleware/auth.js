@@ -12,7 +12,7 @@ async function requireAuth(req, res, next) {
       });
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_TOKEN);
 
     const user = await prisma.user.findUnique({
       where: { id: decoded.userId },
