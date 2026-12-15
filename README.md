@@ -108,6 +108,7 @@ Create a `.env` file inside the `server` directory:
 DATABASE_URL="your_database_connection_string"
 JWT_TOKEN="your_jwt_secret"
 PORT=5000
+CLIENT_URL=http://localhost:5173
 ```
 
 Replace the example values with your own configuration.
@@ -142,9 +143,24 @@ npm install
 npm run dev
 ```
 
+For local development, the frontend uses `http://localhost:5000/api` by default. To override it, create `client/.env.local`:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
 The frontend will run at:
 
 `http://localhost:5173`
+
+### Deployment environment variables
+
+For a deployed frontend and backend, configure these variables in their hosting providers:
+
+- Frontend: `VITE_API_URL=https://<public-backend-url>/api`
+- Backend: `CLIENT_URL=https://<frontend-domain>`
+
+`CLIENT_URL` can contain multiple comma-separated frontend origins. After changing either variable, redeploy the corresponding app. Do not use `localhost` as the API URL for a deployed frontend; it refers to the visitor's own computer.
 
 ## API Routes
 

@@ -1,8 +1,7 @@
 
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-
-const API_URL = "http://localhost:5000/api";
+import api from "../api";
 
 function CreateEvent() {
   const navigate = useNavigate();
@@ -30,24 +29,10 @@ function CreateEvent() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/events`, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Failed to create event");
-      }
-
-      navigate(`/events/${data.event.id}`);
+      const response = await api.post("/events", formData);
+      navigate(`/events/${response.data.event.id}`);
     } catch (err) {
-      setError(err.message);
+      setError(err.response?.data?.message || err.message);
     } finally {
       setLoading(false);
     }
